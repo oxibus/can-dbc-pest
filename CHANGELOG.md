@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.2](https://github.com/oxibus/can-dbc-pest/compare/v0.8.1...v0.8.2) - 2026-12-27
+
+### Fixed
+
+- allow fractional initial values of environment variables ([#46](https://github.com/oxibus/can-dbc-pest/pull/46))
+
+### Other
+
+- [pre-commit.ci] pre-commit autoupdate ([#45](https://github.com/oxibus/can-dbc-pest/pull/45))
+
 ## [0.8.1](https://github.com/oxibus/can-dbc-pest/compare/v0.8.0...v0.8.1) - 2026-07-15
 
 ### Other
