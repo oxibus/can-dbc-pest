@@ -369,14 +369,20 @@ message_transmitter = { "BO_TX_BU_" ~ message_id ~ ":" ~ (transmitter ~ ("," ~ t
 ba_def_rel = { "BA_DEF_REL_" ~ rel_object_type ~ attribute_name ~ attribute_type ~ ";" }
 
 /// Relative attribute value: BA_REL_ attribute_name object_type object_name value;
+///
+/// ```text
+/// BA_REL_ "attribute_name" BU_EV_REL_ node_name env_var_name value;
+/// BA_REL_ "attribute_name" BU_BO_REL_ node_name message_id value;
+/// BA_REL_ "attribute_name" BU_SG_REL_ node_name SG_ message_id signal_name value;
+/// ```
 ba_rel = { "BA_REL_" ~ attribute_name ~ rel_object_type ~ rel_object_data ~ ";" }
 
 rel_object_type = { "BU_SG_REL_" | "BU_BO_REL_" | "BU_EV_REL_" }
 
 rel_object_data = {
     (ident ~ signal_var)
-    | (ident ~ env_var_val)
     | (ident ~ message_id ~ num_str_value)
+    | (ident ~ env_var_name ~ num_str_value)
 }
 
 /// Relative attribute default: BA_DEF_DEF_REL_ attribute_name default_value;
