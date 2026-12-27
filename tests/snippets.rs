@@ -33,3 +33,15 @@ fn signal_prefixed_with_extra_lines() -> Result<(), Error<Rule>> {
 
     Ok(())
 }
+
+#[test]
+fn environment_variable_with_fractional_values() {
+    let pairs = parse(
+        r#"EV_ Voltage: 1 [-0.5|1.5E1] "V" 0.25 3 DUMMY_NODE_VECTOR0 Node0;"#,
+        Rule::environment_variable,
+    )
+    .unwrap();
+    let find = |rule| pairs.clone().flatten().find(|v| v.as_rule() == rule);
+    assert_eq!(find(Rule::init_value).unwrap().as_str(), "0.25");
+    assert_eq!(find(Rule::ev_id).unwrap().as_str(), "3");
+}
