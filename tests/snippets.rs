@@ -45,3 +45,29 @@ fn environment_variable_with_fractional_values() {
     assert_eq!(find(Rule::init_value).unwrap().as_str(), "0.25");
     assert_eq!(find(Rule::ev_id).unwrap().as_str(), "3");
 }
+
+#[test]
+fn relation_attribute_values() {
+    let rules = |input| {
+        let pair = parse(input, Rule::ba_rel).unwrap().next().unwrap();
+        let data = pair.into_inner().next_back().unwrap().into_inner();
+        data.map(|v| v.as_rule()).collect::<Vec<_>>()
+    };
+    assert_eq!(
+        rules(r#"BA_REL_ "Attr" BU_EV_REL_ Node0 Voltage "text";"#),
+        [Rule::ident, Rule::env_var_name, Rule::quoted_str]
+    );
+    // Names that start with a keyword are not cut
+    assert_eq!(
+        rules(r#"BA_REL_ "Attr" BU_EV_REL_ Node0 SG_1 5;"#),
+        [Rule::ident, Rule::env_var_name, Rule::number]
+    );
+    assert_eq!(
+        rules(r#"BA_REL_ "Attr" BU_BO_REL_ Node0 100 5;"#),
+        [Rule::ident, Rule::message_id, Rule::number]
+    );
+    assert_eq!(
+        rules(r#"BA_REL_ "Attr" BU_SG_REL_ Node0 SG_ 100 Signal 5;"#),
+        [Rule::ident, Rule::signal_var]
+    );
+}
